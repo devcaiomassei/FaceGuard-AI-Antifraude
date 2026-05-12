@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FaceGuard AI Antifraude</title>
+    <link rel="stylesheet" href="/web/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">FaceGuard AI Antifraude</p>
+          <h1>Validação facial em tempo real e offline</h1>
+          <p class="subtitle">
+            Abra a câmera, envie frames para validação antifraude em tempo real ou faça upload de fotos, documentos e vídeos para processamento offline.
+          </p>
+        </div>
+        <div class="status-card">
+          <span id="connectionStatus" class="status idle">desconectado</span>
+          <strong id="decisionText">Aguardando validação</strong>
+          <small id="scoreText">Score indisponível</small>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Câmera realtime</h2>
+          <div class="form-grid">
+            <label>
+              ID do titular
+              <input id="subjectId" value="cliente-demo" autocomplete="off" />
+            </label>
+            <label>
+              Finalidade
+              <input id="purpose" value="validacao biometrica antifraude" autocomplete="off" />
+            </label>
+          </div>
+          <label class="checkbox">
+            <input id="consent" type="checkbox" checked />
+            Aceito o tratamento biométrico para a finalidade informada
+          </label>
+          <div class="video-wrap">
+            <video id="camera" autoplay playsinline muted></video>
+            <canvas id="frameCanvas" width="320" height="240"></canvas>
+          </div>
+          <div class="layers">
+            <div>
+              <span>Camada 1</span>
+              <strong id="passiveStatus">Passive aguardando</strong>
+            </div>
+            <div>
+              <span>Camada 2</span>
+              <strong id="activeStatus">Desafio aguardando</strong>
+            </div>
+            <div>
+              <span>Camada 3</span>
+              <strong id="llmStatus">LLM aguardando</strong>
+            </div>
+          </div>
+          <div class="challenge-box">
+            <span>Desafio atual</span>
+            <strong id="challengeText">Aguardando início</strong>
+            <progress id="challengeProgress" value="0" max="1"></progress>
+          </div>
+          <div class="actions">
+            <button id="startCamera">Abrir câmera</button>
+            <button id="startRealtime">Iniciar validação realtime</button>
+            <button id="stopRealtime" class="secondary">Parar</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Upload offline</h2>
+          <p class="muted">
+            Envie selfie, documento, imagem ou vídeo. O backend executa pré-processamento, embedding, score antifraude e auditoria.
+          </p>
+          <label>
+            Tipo da evidência
+            <select id="evidenceType">
+              <option value="selfie">Selfie</option>
+              <option value="document">Documento</option>
+              <option value="video">Vídeo</option>
+              <option value="frame">Frame</option>
+            </select>
+          </label>
+          <label>
+            Arquivo
+            <input id="uploadFile" type="file" accept="image/*,video/*" />
+          </label>
+          <div class="actions">
+            <button id="sendUpload">Validar upload</button>
+            <button id="sendBatchJob" class="secondary">Enviar como job</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Resultado</h2>
+        <pre id="result">{}</pre>
+      </section>
+    </main>
+    <script src="/web/app.js"></script>
+  </body>
+</html>
